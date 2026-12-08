@@ -6,7 +6,10 @@ import urllib3
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta
 from concurrent.futures import ThreadPoolExecutor
-from plyer import notification
+try:
+    from plyer import notification
+except Exception:
+    notification = None
 import winsound
 import feedparser
 import plotly.graph_objects as go
