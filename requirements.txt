@@ -2,6 +2,10 @@ streamlit
 pandas
 numpy
 requests
+beautifulsoup4
+lxml
 plotly
 yfinance
-beautifulsoup4
+feedparser
+google-genai
+pytz
