@@ -10,7 +10,10 @@ try:
     from plyer import notification
 except Exception:
     notification = None
-import winsound
+try:
+    import winsound
+except Exception:
+    winsound = None
 import feedparser
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
@@ -262,7 +265,7 @@ def trigger_windows_alert(title, message, alert_type="ENTRY"):
     color = "#34D399" if alert_type in ("ALPHA", "ENTRY", "PROFIT") else "#F87171"
     st.session_state.alert_log.insert(0, f"<div style='margin-bottom:6px;border-bottom:1px solid #1F2937;padding-bottom:4px;'><span style='color:#6B7280'>[{ts}]</span> <b style='color:{color}'>{title}</b><br><span style='color:#D1D5DB'>{message}</span></div>")
     try:
-        winsound.Beep(1300 if alert_type != "EXIT" else 500, 300)
+        winsound and winsound.Beep(1300 if alert_type != "EXIT" else 500, 300)
         notification.notify(title=f"PSX Terminal: {title}", message=message, app_name="PSX Shariah Terminal", timeout=8)
     except Exception:
         pass
